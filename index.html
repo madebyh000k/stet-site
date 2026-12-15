@@ -96,7 +96,10 @@
     line-height: 0;
   }
   .mark-link svg {
-    height: 2rem;
+    /* Holds ~2.1rem at phone width and reaches 2.5rem by desktop (+25%).
+       A flat 2rem read small against a headline that scales, and +10% was
+       about 3px — not enough to look deliberate rather than defaulted. */
+    height: clamp(2.1rem, 1.5rem + 1.3vw, 2.5rem);
     width: auto;
     display: block;
     fill: var(--coral);
