@@ -343,8 +343,12 @@
   }
 
   /* thesis */
-  .thesis { margin: clamp(3.5rem, 11vh, 6rem) 0; max-width: 38rem; }
-  .thesis p:first-child {
+  /* Wide enough that the first sentence holds one line at desktop. It had
+     been clamped to 38rem, and the paragraph also picked up a 36rem rule
+     meant for a second paragraph that no longer exists, so the line broke
+     twice over. Mobile still wraps, as it has to. */
+  .thesis { margin: clamp(3.5rem, 11vh, 6rem) 0; max-width: 54rem; }
+  .thesis p {
     font-family: var(--serif);
     text-wrap: pretty;
     font-size: clamp(1.3rem, 3.6vw, 2.1rem);
@@ -353,7 +357,6 @@
     color: var(--ink);
     margin: 0 0 1rem;
   }
-  .thesis p:last-child { margin: 0; max-width: var(--measure); }
 
   /* footer */
   footer {
