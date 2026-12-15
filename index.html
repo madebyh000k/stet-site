@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stet — let it stand</title>
-<meta name="description" content="A creative ops platform for brand copy. AI drafts at volume. A creative director decides what stands.">
+<meta name="description" content="Stet finds what your customers actually said, puts it in the formats you ship, and proves every line came from a real person.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -196,6 +196,60 @@
   .entry p { margin: 0; font-size: 0.9375rem; }
   .entry.stet p { color: var(--ink); }
 
+  /* Mirrors the review card in the product: a verdict on the panel, then
+     each line above the quote it draws on, failures first. Same structure
+     and labels the CD sees, set in the page's own type rather than pasted
+     in as a screenshot. */
+  .proof-head {
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+    align-items: baseline; justify-content: space-between;
+    margin-bottom: 1.6rem;
+  }
+  .proof-head .eyebrow { margin: 0; }
+  .verdict {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--coral);
+    border: 1px solid var(--coral);
+    border-radius: 2px;
+    padding: 0.2rem 0.5rem;
+  }
+  .trace + .trace { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+  .line {
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 3.6vw, 1.5rem);
+    line-height: 1.3;
+    color: var(--ink);
+    margin: 0 0 0.6rem;
+  }
+  .line-fail {
+    text-decoration: underline dotted var(--coral);
+    text-underline-offset: 0.3em;
+    text-decoration-thickness: 2px;
+  }
+  .src {
+    margin: 0 0 0.35rem;
+    padding-left: 1.5rem;
+    position: relative;
+    font-size: 0.9375rem;
+    color: var(--body);
+  }
+  .src::before {
+    content: "\2190";
+    position: absolute; left: 0;
+    color: var(--faint);
+  }
+  .meta {
+    margin: 0;
+    padding-left: 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--faint);
+  }
+  .meta-fail { color: var(--coral); }
+
   .proof-note {
     margin: 1.5rem 0 0;
     padding-top: 1.1rem;
@@ -323,7 +377,7 @@
   </header>
 
   <main>
-    <h1>Someone still has to say what stands.</h1>
+    <h1>Your customers already wrote the copy.</h1>
 
     <p class="definition">
       <b>stet</b> <span class="pron">/stet/</span> — let it stand. The mark an editor
@@ -331,29 +385,33 @@
     </p>
 
     <p class="lede">
-      The hard part of AI copy isn't writing it. It's knowing what to keep.
-      Stet learns your brand's voice from what's already public, drafts against
-      it, and gives a creative director the final call on every line.
+      Stet finds what they actually said, puts it in the formats you ship, and
+      proves every line came from a real person.
     </p>
 
-    <section class="proof" aria-label="A decision, logged">
-      <p class="eyebrow">A decision, logged</p>
-
-      <div class="draft-wrap"><p class="draft">The trail doesn't end here.</p></div>
-
-      <div class="entry">
-        <span class="tag tag-flag">MINOR</span>
-        <p>Abstract. Names a feeling, not a capability. The standard prefers a concrete mechanism.</p>
+    <section class="proof" aria-label="Who said it">
+      <div class="proof-head">
+        <p class="eyebrow">Provenance</p>
+        <span class="verdict">Fail &middot; 1/2 traced</span>
       </div>
 
-      <div class="entry stet">
-        <span class="tag tag-stet">stet</span>
-        <p>The ambiguity is the point on a hero line. Approved as written.</p>
+      <div class="trace">
+        <p class="line line-fail">No subscription. No clutter.</p>
+        <p class="src">matches a captured quote that nothing in the draft declares</p>
+        <p class="meta meta-fail">Unsourced &middot; say where it came from, or write something else</p>
+      </div>
+
+      <div class="trace">
+        <p class="line">The only data you need &mdash; nothing more.</p>
+        <p class="src">&ldquo;the only data I need nothing more&rdquo;</p>
+        <p class="meta">Paraphrase &middot; u/silverhorse_dxb &middot; Reddit &middot; carry 100%</p>
       </div>
 
       <p class="proof-note">
-        The flag wasn't wrong. It just doesn't get the last word. Stet logs the
-        override against the principle it invoked, and the standard learns the exception.
+        Stet grades itself. A line that quotes someone who never said it, or borrows a
+        customer&rsquo;s words without naming them, fails before a creative director ever
+        sees it. The quote sits next to the line so you can judge the paraphrase yourself
+        in about two seconds.
       </p>
     </section>
 
@@ -361,27 +419,29 @@
       <h2 id="how">How it runs</h2>
       <ul class="steps">
         <li class="step">
-          <h3>Stet builds the standard</h3>
-          <p>A research agent assembles your brand's voice from what's already public —
-             principles, vocabulary, the lines that work and the ones that don't. An
-             engagement starts with a documented standard instead of a blank page.</p>
+          <h3>Stet finds the language</h3>
+          <p>A research agent pulls what real customers said about your brand — forums,
+             reviews, comments, the places people talk when no one's selling them anything.
+             Every quote is captured with the person who said it and where.</p>
         </li>
         <li class="step">
-          <h3>Stet drafts against it</h3>
-          <p>Stet writes copy to formats brands actually use — social, email, audio, web,
-             wherever the brief goes — then grades it against the standard before a
-             creative director sees it. Review time goes to judgment calls, not obvious misses.</p>
+          <h3>Stet writes to the formats you ship</h3>
+          <p>Social, email, audio, SMS, web. Each one carries its own character counts,
+             structure and channel rules, so a draft is judged against what the deliverable
+             actually requires.</p>
+        </li>
+        <li class="step">
+          <h3>Stet proves every line</h3>
+          <p>Two scores, not one. Provenance is settled by code and can't be argued with:
+             either the line traces to a named person or it doesn't. Craft is a separate
+             number, and that one is the creative team's call to make.</p>
         </li>
         <li class="step">
           <h3>The Creative Director decides</h3>
-          <p>Every draft lands in a queue. Approve it, revise it, or kill it and say why.
-             Nothing ships without a person putting their name on it.</p>
-        </li>
-        <li class="step">
-          <h3>The call sticks</h3>
-          <p>Each CD decision traces back to the principle behind it, so the standard sharpens
-             with every review cycle instead of the reasoning disappearing into a thread nobody
-             reads twice. The tool improves, just like a creative department.</p>
+          <p>No one needs more AI slop. Approve it, punch it up, or kill it, with comments.
+             Nothing ships without a person putting their name on it, and every call traces
+             back to the brand principle it invoked, so the standard sharpens instead of the
+             reasoning disappearing into a thread nobody reads twice.</p>
         </li>
       </ul>
     </section>
@@ -426,9 +486,7 @@
     </section>
 
     <section class="thesis">
-      <p>Most AI tools are built to replace you.<br>Stet is built around you.</p>
-      <p>The difference shows up over months — the tool that logs why you killed
-         something stops making that mistake, and the one that doesn't never will.</p>
+      <p>Your customer's voice is your brand's voice.<br>Let's find it together.</p>
     </section>
   </main>
 
