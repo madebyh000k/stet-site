@@ -214,15 +214,23 @@
     margin-bottom: 1.6rem;
   }
   .proof-head .eyebrow { margin: 0; }
-  .verdict {
+  .scores { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .verdict, .craft {
     font-family: var(--mono);
     font-size: 0.68rem;
     letter-spacing: 0.06em;
-    color: var(--coral);
-    border: 1px solid var(--coral);
     border-radius: 2px;
     padding: 0.2rem 0.5rem;
+    white-space: nowrap;
   }
+  /* Fail is the coral one. A pass is stated plainly in ink: the card should
+     not congratulate itself, and reserving coral for failure is what makes
+     a failure scannable. */
+  .verdict { color: var(--coral); border: 1px solid var(--coral); }
+  .verdict-pass { color: var(--ink); border-color: var(--rule); }
+  .craft { color: var(--muted); border: 1px solid var(--rule); }
+  /* The counterexample sits quieter than the result it qualifies. */
+  .proof-alt { margin-top: calc(-1 * clamp(2rem, 6vh, 3.25rem)); background: transparent; }
   .trace + .trace { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
   .line {
     font-family: var(--serif);
@@ -399,20 +407,47 @@
 
     <section class="proof" aria-label="Who said it">
       <div class="proof-head">
-        <p class="eyebrow">Provenance</p>
-        <span class="verdict">Fail &middot; 1/2 traced</span>
+        <p class="eyebrow">Meta feed ad &middot; Coros</p>
+        <span class="scores">
+          <span class="verdict verdict-pass">Pass &middot; 4/4 traced</span>
+          <span class="craft">Craft 89</span>
+        </span>
       </div>
 
       <div class="trace">
-        <p class="line line-fail">No subscription. No clutter.</p>
-        <p class="src">matches a captured quote that nothing in the draft declares</p>
-        <p class="meta meta-fail">Unsourced &middot; say where it came from, or write something else</p>
+        <p class="line">&ldquo;Cheaper. No pay wall. Better battery.&rdquo;</p>
+        <p class="src">&ldquo;Cheaper. No pay wall. Better battery.&rdquo;</p>
+        <p class="meta">Verbatim &middot; u/drsdunasty &middot; Reddit</p>
       </div>
 
       <div class="trace">
         <p class="line">The only data you need &mdash; nothing more.</p>
         <p class="src">&ldquo;the only data I need nothing more&rdquo;</p>
         <p class="meta">Paraphrase &middot; u/silverhorse_dxb &middot; Reddit &middot; carry 100%</p>
+      </div>
+
+      <div class="trace">
+        <p class="line">The right watch for you.</p>
+        <p class="src">&ldquo;I don&rsquo;t think there is a best watch. I think there is a best watch for you&rdquo;</p>
+        <p class="meta">Paraphrase &middot; YouTube reviewer &middot; carry 50%</p>
+      </div>
+
+      <p class="proof-note">
+        Two scores, because they answer different questions. Provenance is settled by
+        code and can&rsquo;t be overruled. Craft is a judgment, and it&rsquo;s yours.
+      </p>
+    </section>
+
+    <section class="proof proof-alt" aria-label="And when it doesn't">
+      <div class="proof-head">
+        <p class="eyebrow">Marketing SMS &middot; same run</p>
+        <span class="scores"><span class="verdict">Fail &middot; 0/1 traced</span></span>
+      </div>
+
+      <div class="trace">
+        <p class="line line-fail">No subscription. No clutter.</p>
+        <p class="src">matches a captured quote that nothing in the draft declares</p>
+        <p class="meta meta-fail">Unsourced &middot; say where it came from, or write something else</p>
       </div>
 
       <p class="proof-note">
