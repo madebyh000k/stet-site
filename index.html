@@ -217,18 +217,22 @@
   .scores { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .verdict, .craft {
     font-family: var(--mono);
-    font-size: 0.68rem;
+    font-size: 0.72rem;
     letter-spacing: 0.06em;
     border-radius: 2px;
-    padding: 0.2rem 0.5rem;
+    padding: 0.28rem 0.6rem;
     white-space: nowrap;
   }
-  /* Fail is the coral one. A pass is stated plainly in ink: the card should
-     not congratulate itself, and reserving coral for failure is what makes
-     a failure scannable. */
+  /* Hierarchy inside the badge rather than more colour: the verdict and the
+     number carry weight and full-strength ink, the qualifier behind them
+     stays quiet. Coral is still reserved for a failure — if a pass were
+     coloured too, nothing on the page would be scannable as wrong. */
+  .verdict b, .craft b { font-weight: 500; letter-spacing: 0.04em; }
   .verdict { color: var(--coral); border: 1px solid var(--coral); }
-  .verdict-pass { color: var(--ink); border-color: var(--rule); }
-  .craft { color: var(--muted); border: 1px solid var(--rule); }
+  .verdict-pass { color: var(--muted); border-color: var(--faint); }
+  .verdict-pass b { color: var(--ink); }
+  .craft { color: var(--muted); border: 1px solid var(--faint); }
+  .craft b { color: var(--ink); }
   /* The counterexample sits quieter than the result it qualifies. */
   .proof-alt { margin-top: calc(-1 * clamp(2rem, 6vh, 3.25rem)); background: transparent; }
   .trace + .trace { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
@@ -409,8 +413,8 @@
       <div class="proof-head">
         <p class="eyebrow">Meta feed ad &middot; Coros</p>
         <span class="scores">
-          <span class="verdict verdict-pass">Pass &middot; 4/4 traced</span>
-          <span class="craft">Craft 89</span>
+          <span class="verdict verdict-pass"><b>Pass</b> &middot; 4/4 traced</span>
+          <span class="craft">Craft <b>89</b></span>
         </span>
       </div>
 
@@ -441,7 +445,7 @@
     <section class="proof proof-alt" aria-label="And when it doesn't">
       <div class="proof-head">
         <p class="eyebrow">Marketing SMS &middot; same run</p>
-        <span class="scores"><span class="verdict">Fail &middot; 0/1 traced</span></span>
+        <span class="scores"><span class="verdict"><b>Fail</b> &middot; 0/1 traced</span></span>
       </div>
 
       <div class="trace">
