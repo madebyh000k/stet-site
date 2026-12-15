@@ -196,29 +196,59 @@
   .entry p { margin: 0; font-size: 0.9375rem; }
   .entry.stet p { color: var(--ink); }
 
-  /* A traced line: the drafted copy, then the captured quote it came from.
-     Stacked so the eye reads line → source, which is the judgment the card
-     is asking the reader to make. */
-  .trace + .trace { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
-  .draft-fail {
+  /* Mirrors the review card in the product: a verdict on the panel, then
+     each line above the quote it draws on, failures first. Same structure
+     and labels the CD sees, set in the page's own type rather than pasted
+     in as a screenshot. */
+  .proof-head {
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+    align-items: baseline; justify-content: space-between;
+    margin-bottom: 1.6rem;
+  }
+  .proof-head .eyebrow { margin: 0; }
+  .verdict {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--coral);
+    border: 1px solid var(--coral);
+    border-radius: 2px;
+    padding: 0.2rem 0.5rem;
+  }
+  .trace + .trace { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+  .line {
     font-family: var(--serif);
-    font-size: clamp(1.35rem, 4.5vw, 1.75rem);
+    font-size: clamp(1.2rem, 3.6vw, 1.5rem);
     line-height: 1.3;
     color: var(--ink);
-    margin: 0 0 1.75rem;
-    text-decoration: line-through;
-    text-decoration-color: var(--coral);
+    margin: 0 0 0.6rem;
+  }
+  .line-fail {
+    text-decoration: underline dotted var(--coral);
+    text-underline-offset: 0.3em;
     text-decoration-thickness: 2px;
   }
-  .quote { color: var(--ink); }
-  .attr {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.02em;
-    color: var(--faint);
-    margin-top: 0.3rem !important;
+  .src {
+    margin: 0 0 0.35rem;
+    padding-left: 1.5rem;
+    position: relative;
+    font-size: 0.9375rem;
+    color: var(--body);
   }
-  .entry > div { min-width: 0; }
+  .src::before {
+    content: "\2190";
+    position: absolute; left: 0;
+    color: var(--faint);
+  }
+  .meta {
+    margin: 0;
+    padding-left: 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--faint);
+  }
+  .meta-fail { color: var(--coral); }
 
   .proof-note {
     margin: 1.5rem 0 0;
@@ -360,28 +390,21 @@
     </p>
 
     <section class="proof" aria-label="Who said it">
-      <p class="eyebrow">Who said it</p>
-
-      <div class="trace">
-        <div class="draft-wrap"><p class="draft">The only data you need &mdash; nothing more.</p></div>
-        <div class="entry">
-          <span class="tag tag-stet">stet</span>
-          <div>
-            <p class="quote">&ldquo;the only data I need nothing more&rdquo;</p>
-            <p class="attr">u/silverhorse_dxb &middot; Reddit &middot; 100% carried</p>
-          </div>
-        </div>
+      <div class="proof-head">
+        <p class="eyebrow">Provenance</p>
+        <span class="verdict">Fail &middot; 1/2 traced</span>
       </div>
 
       <div class="trace">
-        <p class="draft-fail">No subscription. No clutter.</p>
-        <div class="entry">
-          <span class="tag tag-flag">fail</span>
-          <div>
-            <p class="quote">matches a captured quote that nothing in the draft declares</p>
-            <p class="attr">say where it came from, or write something else</p>
-          </div>
-        </div>
+        <p class="line line-fail">No subscription. No clutter.</p>
+        <p class="src">matches a captured quote that nothing in the draft declares</p>
+        <p class="meta meta-fail">Unsourced &middot; say where it came from, or write something else</p>
+      </div>
+
+      <div class="trace">
+        <p class="line">The only data you need &mdash; nothing more.</p>
+        <p class="src">&ldquo;the only data I need nothing more&rdquo;</p>
+        <p class="meta">Paraphrase &middot; u/silverhorse_dxb &middot; Reddit &middot; carry 100%</p>
       </div>
 
       <p class="proof-note">
