@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stet — let it stand</title>
 <meta name="description" content="Stet finds what your customers actually said, puts it in the formats you ship, and proves every line came from a real person.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -115,12 +116,16 @@
   h1 {
     font-family: var(--serif);
     font-weight: 400;
-    font-size: clamp(2.2rem, 6.5vw, 4.5rem);
+    /* Up ~15% at every stop. The measure widened with it: at 15ch the
+       headline took three lines on desktop, and bigger type would only
+       have made that worse. 22ch breaks it after "already". */
+    font-size: clamp(2.5rem, 7.4vw, 5.2rem);
     line-height: 1.04;
     letter-spacing: -0.025em;
     color: var(--ink);
     margin: 0 0 1.75rem;
-    max-width: 15ch;
+    max-width: 22ch;
+    text-wrap: balance;
   }
 
   .definition {
