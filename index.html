@@ -96,7 +96,10 @@
     line-height: 0;
   }
   .mark-link svg {
-    height: 2rem;
+    /* 2rem held at phone width, +10% by desktop. A flat height read small
+       against a headline that scales, so the mark scales with the page
+       instead of staying fixed. */
+    height: clamp(2rem, 1.6rem + 0.9vw, 2.2rem);
     width: auto;
     display: block;
     fill: var(--coral);
