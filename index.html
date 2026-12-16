@@ -214,6 +214,44 @@
     margin-bottom: 1.6rem;
   }
   .proof-head .eyebrow { margin: 0; }
+  /* The finding sits above the proof cards: the claim first, then the
+     receipts. Numbers are set in the serif, not the mono, because they are
+     the argument here rather than instrumentation. */
+  .finding { margin: clamp(3rem, 9vh, 5rem) 0 clamp(2rem, 6vh, 3.25rem); max-width: 46rem; }
+  .finding h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.6rem, 4.6vw, 2.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 0 0 2rem;
+    max-width: 20ch;
+    text-wrap: balance;
+  }
+  .standings {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.5rem;
+  }
+  @media (min-width: 42rem) { .standings { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+  .standings li { display: flex; flex-direction: column; gap: 0.35rem; }
+  .standings b {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 7vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--coral);
+  }
+  .standings span { font-size: 0.9375rem; color: var(--body); text-wrap: pretty; }
+  .finding p { margin: 0 0 1rem; max-width: var(--measure); }
+  .finding-close { color: var(--ink) !important; font-weight: 500; }
+
   .scores { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .verdict, .craft {
     font-family: var(--mono);
@@ -411,6 +449,36 @@
       Stet finds what they actually said, puts it in the formats you ship, and
       proves every line came from a real person.
     </p>
+
+    <section class="finding">
+      <h2>The loudest voice for your brand may not be a customer. Yet.</h2>
+
+      <ul class="standings">
+        <li><b>15</b><span>spoke as owners</span></li>
+        <li><b>17</b><span>argued the brand's case without owning the product</span></li>
+        <li><b>1</b><span>was a reviewer</span></li>
+      </ul>
+
+      <p>
+        One r&#47;Coros thread. Forty comments, parsed and attributed automatically.
+        The most endorsed comment in it, at 79 upvotes, came from someone in that
+        middle group.
+      </p>
+      <p>
+        One thread is one signal. The method holds on the next hundred, which is
+        where a pattern stops being an anecdote.
+      </p>
+      <p>
+        A sentiment score would have read the whole thread as positive. But the two
+        groups are evidence of different things. An owner can tell you what the
+        product does. A community can tell you what the category believes, and what
+        it would take to convert them.
+      </p>
+      <p class="finding-close">
+        Stet separates them by default, because a brand that can&rsquo;t tell its
+        customers from its advocates is reading its own market wrong.
+      </p>
+    </section>
 
     <section class="proof" aria-label="Who said it">
       <div class="proof-head">
