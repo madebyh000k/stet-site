@@ -226,7 +226,9 @@
     letter-spacing: -0.02em;
     color: var(--ink);
     margin: 0 0 2rem;
-    max-width: 20ch;
+    /* 20ch broke it three ways on desktop. 32ch holds the two lines the
+       sentence wants: "...for your brand / may not be a customer. Yet." */
+    max-width: 32ch;
     text-wrap: balance;
   }
   .standings {
